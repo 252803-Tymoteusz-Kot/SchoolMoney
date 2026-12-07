@@ -1,0 +1,121 @@
+[
+  {
+    "name": "idx_users_email",
+    "table": "users",
+    "columns": [
+      "email"
+    ],
+    "unique": true,
+    "comment": "Szybkie logowanie użytkowników"
+  },
+  {
+    "name": "idx_classes_treasurer",
+    "table": "classes",
+    "columns": [
+      "treasurer_id"
+    ],
+    "unique": false,
+    "comment": "Filtrowanie klas wg przypisanego skarbnika"
+  },
+  {
+    "name": "idx_classes_created_by",
+    "table": "classes",
+    "columns": [
+      "created_by"
+    ],
+    "unique": false,
+    "comment": "Klasy założone przez danego rodzica"
+  },
+  {
+    "name": "idx_children_parent",
+    "table": "children",
+    "columns": [
+      "parent_id"
+    ],
+    "unique": false,
+    "comment": "Pobieranie listy dzieci danego rodzica"
+  },
+  {
+    "name": "idx_class_memberships_class",
+    "table": "class_memberships",
+    "columns": [
+      "class_id"
+    ],
+    "unique": false,
+    "comment": "Lista uczniów zapisanych do danej klasy"
+  },
+  {
+    "name": "idx_class_memberships_child",
+    "table": "class_memberships",
+    "columns": [
+      "child_id"
+    ],
+    "unique": false,
+    "comment": "Wyszukiwanie klas ucznia"
+  },
+  {
+    "name": "idx_class_memberships_unique",
+    "table": "class_memberships",
+    "columns": [
+      "class_id",
+      "child_id"
+    ],
+    "unique": true,
+    "comment": "Zapobieganie dublowaniu ucznia w tej samej klasie"
+  },
+  {
+    "name": "idx_collections_class",
+    "table": "collections",
+    "columns": [
+      "class_id"
+    ],
+    "unique": false,
+    "comment": "Zbiórki utworzone w danej klasie"
+  },
+  {
+    "name": "idx_collection_payments_collection",
+    "table": "collection_payments",
+    "columns": [
+      "collection_id"
+    ],
+    "unique": false,
+    "comment": "Wpłaty zarejestrowane dla danej zbiórki"
+  },
+  {
+    "name": "idx_collection_payments_child",
+    "table": "collection_payments",
+    "columns": [
+      "child_id"
+    ],
+    "unique": false,
+    "comment": "Wpłaty przypisane do danego dziecka"
+  },
+  {
+    "name": "idx_wallet_transactions_user",
+    "table": "wallet_transactions",
+    "columns": [
+      "user_id"
+    ],
+    "unique": false,
+    "comment": "Historia rachunku i salda użytkownika"
+  },
+  {
+    "name": "idx_chat_messages_class",
+    "table": "chat_messages",
+    "columns": [
+      "class_id"
+    ],
+    "unique": false,
+    "comment": "Wiadomości na czacie klasowym"
+  },
+  {
+    "name": "idx_chat_messages_direct",
+    "table": "chat_messages",
+    "columns": [
+      "sender_id",
+      "recipient_id"
+    ],
+    "unique": false,
+    "comment": "Wiadomości w konwersacji bezpośredniej"
+  }
+]

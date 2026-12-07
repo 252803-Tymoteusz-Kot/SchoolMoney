@@ -1,0 +1,22 @@
+{
+  "name": "roles",
+  "comment": "Słownik ról użytkowników w systemie (admin, treasurer, parent)",
+  "fields": [
+    {
+      "name": "id",
+      "type": "SERIAL",
+      "primary_key": true,
+      "not_null": true,
+      "increment": true,
+      "comment": "Klucz główny roli"
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(50)",
+      "primary_key": false,
+      "not_null": true,
+      "unique": true,
+      "comment": "Unikalna nazwa roli: admin | treasurer | parent"
+    }
+  ]
+}

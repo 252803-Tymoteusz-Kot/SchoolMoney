@@ -1,0 +1,35 @@
+{
+  "name": "sessions",
+  "comment": "Aktywne sesje logowania użytkowników",
+  "fields": [
+    {
+      "name": "token",
+      "type": "VARCHAR(255)",
+      "primary_key": true,
+      "not_null": true,
+      "comment": "Kryptograficznie losowy token sesji (48 hex chars w ciasteczku)"
+    },
+    {
+      "name": "user_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id)"
+    },
+    {
+      "name": "expires_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Termin wygaśnięcia sesji (odnawiany o 12h przy aktywności)"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Czas nawiązania sesji"
+    }
+  ]
+}

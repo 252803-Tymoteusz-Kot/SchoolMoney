@@ -1,0 +1,59 @@
+{
+  "name": "collection_invoices",
+  "comment": "Faktury i rachunki potwierdzające wydatki skarbnika ze zbiórki",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator rachunku/faktury"
+    },
+    {
+      "name": "collection_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do collections(id)"
+    },
+    {
+      "name": "uploader_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – skarbnik wprowadzający dokument"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR(255)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Tytuł / numer dokumentu rozliczeniowego"
+    },
+    {
+      "name": "amount",
+      "type": "NUMERIC(10, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "check_constraint": "amount >= 0",
+      "comment": "Kwota potwierdzonego wydatku"
+    },
+    {
+      "name": "file_url",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Opcjonalny link do załącznika / generowanego PDF"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data wystawienia dokumentu w systemie"
+    }
+  ]
+}

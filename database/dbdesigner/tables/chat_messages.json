@@ -1,0 +1,50 @@
+{
+  "name": "chat_messages",
+  "comment": "Wiadomości komunikatora (czat klasy oraz prywatne wątki użytkowników)",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator wiadomości"
+    },
+    {
+      "name": "class_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": false,
+      "comment": "Klucz obcy do classes(id) dla wiadomości na kanale klasowym"
+    },
+    {
+      "name": "sender_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – nadawca wiadomości"
+    },
+    {
+      "name": "recipient_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": false,
+      "comment": "Klucz obcy do users(id) dla bezpośrednich wiadomości prywatnych"
+    },
+    {
+      "name": "message",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Treść wiadomości"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas wysłania wiadomości"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "name": "users",
+  "comment": "Konta użytkowników (rodzice, skarbnicy klasowi, administrator systemu)",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator użytkownika (UUIDv4)"
+    },
+    {
+      "name": "email",
+      "type": "VARCHAR(255)",
+      "primary_key": false,
+      "not_null": true,
+      "unique": true,
+      "comment": "Adres e-mail (login użytkownika, porównywany case-insensitive)"
+    },
+    {
+      "name": "password_hash",
+      "type": "VARCHAR(255)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Hash hasła w formacie bcrypt (crypt z gen_salt 'bf', 10)"
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(100)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Imię użytkownika"
+    },
+    {
+      "name": "surname",
+      "type": "VARCHAR(100)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Nazwisko użytkownika"
+    },
+    {
+      "name": "avatar_url",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "URL lub identyfikator avatara użytkownika"
+    },
+    {
+      "name": "phone",
+      "type": "VARCHAR(50)",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Numer telefonu kontaktowego"
+    },
+    {
+      "name": "iban",
+      "type": "VARCHAR(34)",
+      "primary_key": false,
+      "not_null": false,
+      "unique": true,
+      "comment": "Wirtualny numer rachunku rozliczeniowego w systemie (polski format NRB); NULL dla administratora, który nie posiada rachunku"
+    },
+    {
+      "name": "balance",
+      "type": "NUMERIC(12, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "default": "0.00",
+      "check_constraint": "balance >= 0",
+      "comment": "Dostępne saldo środków w wirtualnym portfelu (wymóg >= 0)"
+    },
+    {
+      "name": "external_iban",
+      "type": "VARCHAR(34)",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Numer zewnętrznego rachunku bankowego do wypłat (puste dla administratora)"
+    },
+    {
+      "name": "is_blocked",
+      "type": "BOOLEAN",
+      "primary_key": false,
+      "not_null": true,
+      "default": "FALSE",
+      "comment": "Flaga blokady konta przez administratora (blokuje logowanie i sesje)"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas rejestracji konta"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas ostatniej aktualizacji profilu"
+    }
+  ]
+}

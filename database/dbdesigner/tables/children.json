@@ -1,0 +1,66 @@
+{
+  "name": "children",
+  "comment": "Profile dzieci/uczniów przypisanych do kont rodziców",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator dziecka (UUID)"
+    },
+    {
+      "name": "parent_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – rodzic dziecka"
+    },
+    {
+      "name": "first_name",
+      "type": "VARCHAR(100)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Imię dziecka"
+    },
+    {
+      "name": "last_name",
+      "type": "VARCHAR(100)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Nazwisko dziecka"
+    },
+    {
+      "name": "avatar_url",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Zdjęcie legitymacyjne / avatar dziecka"
+    },
+    {
+      "name": "birth_date",
+      "type": "DATE",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Data urodzenia dziecka"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data utworzenia profilu dziecka"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data ostatniej modyfikacji danych dziecka"
+    }
+  ]
+}
