@@ -1,0 +1,26 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Class ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Get list of children in class with status (approved, pending)",
+    "responses": {
+      "200": {
+        "description": "List of enrolled children"
+      }
+    },
+    "description": "Members only (owner, treasurer or parent of an approved child)."
+  }
+}

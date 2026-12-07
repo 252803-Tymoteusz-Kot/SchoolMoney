@@ -1,0 +1,59 @@
+{
+  "get": {
+    "tags": [
+      "Admin Panel"
+    ],
+    "summary": "List all user accounts (administrator only)",
+    "description": "Account administration only: no bank data (IBAN/balance) and no class/treasurer information is returned.",
+    "responses": {
+      "200": {
+        "description": "Users list",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "surname": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "roles": {
+                    "type": "string",
+                    "example": "parent"
+                  },
+                  "is_blocked": {
+                    "type": "boolean"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Refund payment while collection is active",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "payment_id"
+            ],
+            "properties": {
+              "payment_id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Payment refunded to parent wallet"
+      }
+    },
+    "description": "Only the parent of the child the payment was made for. If the treasurer has already paid part of the money out, only the amount still on the sub-account is returned (`partial: true`) and the rest stays as a completed payment. Not allowed after the collection is closed."
+  }
+}

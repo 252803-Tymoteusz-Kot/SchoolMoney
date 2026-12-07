@@ -1,0 +1,35 @@
+{
+    "get": {
+        "tags": ["[DEVELOPER TOOLS]"],
+        "summary": "Fetches SchoolMoney-API specification file in JSON format",
+        "responses": {
+            "200": {
+                "description": "Successfully fetched SchoolMoney-API specification file in JSON format",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "externalDocs": {
+                                "description": "OAS 3.0.4 Documentation",
+                                "url": "https://spec.openapis.org/oas/v3.0.4"
+                            }
+                        },
+                        "examples": {
+                            "schoolmoneySpecificationExample": {
+                                "summary": "SchoolMoney API specification example",
+                                "value": {
+                                    "openapi": "3.0.4",
+                                    "info": {
+                                        "title": "SchoolMoney API",
+                                        "description": "REST API for SchoolMoney school collection and class funds management platform"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "security": []
+    }
+}

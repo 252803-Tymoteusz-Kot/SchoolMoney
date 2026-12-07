@@ -1,0 +1,55 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Get collection details, progress, balance, and per-child payment status",
+    "responses": {
+      "200": {
+        "description": "Collection details"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    }
+  },
+  "put": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Edit collection (Author only)",
+    "responses": {
+      "200": {
+        "description": "Collection updated"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    }
+  },
+  "description": "Collection details and all its sub-routes are available to members of the collection's class only (administrators receive 403)."
+}

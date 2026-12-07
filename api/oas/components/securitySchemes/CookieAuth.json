@@ -1,0 +1,6 @@
+{
+  "type": "apiKey",
+  "description": "HTTP-only session cookie issued on login/registration: `schoolmoney_session=<random 192-bit hex token>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`. The server resolves the current user from it on every request (the cookie name is matched exactly, other cookies sent to localhost are ignored). Sessions expire 12 hours after the last request (sliding expiry); blocked accounts are rejected.",
+  "name": "schoolmoney_session",
+  "in": "cookie"
+}

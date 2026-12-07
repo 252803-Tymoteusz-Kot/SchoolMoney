@@ -1,0 +1,36 @@
+{
+  "post": {
+    "tags": [
+      "Finances & Wallet"
+    ],
+    "summary": "Simulate virtual top-up of user wallet",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "amount"
+            ],
+            "properties": {
+              "amount": {
+                "type": "number",
+                "example": 200.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Top-up successful"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      }
+    },
+    "description": "Not available to administrators (403) - the administrator has no virtual or real bank account."
+  }
+}

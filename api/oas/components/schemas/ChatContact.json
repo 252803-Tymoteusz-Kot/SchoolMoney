@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "user_name": {
+      "type": "string",
+      "example": "Anna Kowalska"
+    },
+    "email": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string"
+    },
+    "relation": {
+      "type": "string",
+      "example": "Skarbnik: Klasa 3A - SP nr 1",
+      "description": "Why this person is a contact, e.g. `Skarbnik: Klasa 3A`, `Założyciel: Klasa 3A`, `Rodzic: Klasa 3A (Alicja)`, `Administrator`, `Użytkownik`"
+    }
+  }
+}

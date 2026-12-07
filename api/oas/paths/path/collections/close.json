@@ -1,0 +1,26 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Close collection and trigger automatic proportional refunds of surplus",
+    "responses": {
+      "200": {
+        "description": "Collection closed and surplus refunded to parents"
+      }
+    },
+    "description": "Closes the collection and automatically returns the remaining sub-account balance to the parents (proportionally to their payments). Afterwards no payments, refunds, payouts or deposits are possible."
+  }
+}

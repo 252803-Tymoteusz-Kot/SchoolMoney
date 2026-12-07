@@ -1,0 +1,47 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Class ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Reporting (Raportowanie)"
+    ],
+    "summary": "Financial report for a specific class",
+    "responses": {
+      "200": {
+        "description": "Class report"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    },
+    "description": "Access: members of the class (owner, treasurer, parent of an approved child). Administrators receive 403.",
+    "parameters": [
+      {
+        "name": "uuid",
+        "in": "path",
+        "required": true,
+        "description": "Class UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ]
+  }
+}

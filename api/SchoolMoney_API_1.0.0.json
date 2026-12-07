@@ -1,0 +1,187 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "SchoolMoney API",
+    "description": "REST API for SchoolMoney &mdash; a Teams-like platform for school class financial collections. Any parent can create a class, becoming its owner, and appoint the class treasurer (themself or another parent of the class); the treasurer runs collections. The administrator only manages user accounts (search, block/unblock) and support chat: no access to classes, treasurers, collections, reports or statistics, and no virtual or real bank account.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "SchoolMoney Support",
+      "email": "support@schoolmoney.local"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://localhost:8443",
+      "description": "Local Development HTTPS Server"
+    }
+  ],
+  "paths": {
+    "/api/v1/specification": {
+      "get": {
+        "tags": [
+          "Specification"
+        ],
+        "summary": "Get OpenAPI 3.0 specification JSON",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON specification"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/database": {
+      "get": {
+        "tags": [
+          "Specification"
+        ],
+        "summary": "Get DB Designer database schema JSON",
+        "responses": {
+          "200": {
+            "description": "DB Designer relational database schema JSON"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/documentation": {
+      "get": {
+        "tags": [
+          "Specification"
+        ],
+        "summary": "Get technical markdown documentation",
+        "responses": {
+          "200": {
+            "description": "JSON object containing markdown documentation"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/register": {
+      "$ref": "./oas/paths/path/auth/register.json"
+    },
+    "/api/v1/auth/login": {
+      "$ref": "./oas/paths/path/auth/login.json"
+    },
+    "/api/v1/auth/logout": {
+      "$ref": "./oas/paths/path/auth/logout.json"
+    },
+    "/api/v1/me": {
+      "$ref": "./oas/paths/path/me.json"
+    },
+    "/api/v1/wallet": {
+      "$ref": "./oas/paths/path/wallet.json"
+    },
+    "/api/v1/wallet/topup": {
+      "$ref": "./oas/paths/path/wallet/topup.json"
+    },
+    "/api/v1/wallet/external-transfer": {
+      "$ref": "./oas/paths/path/wallet/external_transfer.json"
+    },
+    "/api/v1/children": {
+      "$ref": "./oas/paths/path/children.json"
+    },
+    "/api/v1/children/{uuid}": {
+      "$ref": "./oas/paths/path/children/detail.json"
+    },
+    "/api/v1/children/{uuid}/join-class": {
+      "$ref": "./oas/paths/path/children/join_class.json"
+    },
+    "/api/v1/classes": {
+      "$ref": "./oas/paths/path/classes.json"
+    },
+    "/api/v1/classes/{uuid}": {
+      "$ref": "./oas/paths/path/classes/detail.json"
+    },
+    "/api/v1/classes/{uuid}/treasurer": {
+      "$ref": "./oas/paths/path/classes/treasurer.json"
+    },
+    "/api/v1/classes/{uuid}/children": {
+      "$ref": "./oas/paths/path/classes/children.json"
+    },
+    "/api/v1/classes/{uuid}/children/{child_uuid}/approve": {
+      "$ref": "./oas/paths/path/classes/approve.json"
+    },
+    "/api/v1/classes/{uuid}/children/{child_uuid}/reject": {
+      "$ref": "./oas/paths/path/classes/reject.json"
+    },
+    "/api/v1/classes/{uuid}/children/{child_uuid}": {
+      "$ref": "./oas/paths/path/classes/unenroll.json"
+    },
+    "/api/v1/collections": {
+      "$ref": "./oas/paths/path/collections.json"
+    },
+    "/api/v1/collections/{uuid}": {
+      "$ref": "./oas/paths/path/collections/detail.json"
+    },
+    "/api/v1/collections/{uuid}/pay": {
+      "$ref": "./oas/paths/path/collections/pay.json"
+    },
+    "/api/v1/collections/{uuid}/refund": {
+      "$ref": "./oas/paths/path/collections/refund.json"
+    },
+    "/api/v1/collections/{uuid}/payout": {
+      "$ref": "./oas/paths/path/collections/payout.json"
+    },
+    "/api/v1/collections/{uuid}/deposit": {
+      "$ref": "./oas/paths/path/collections/deposit.json"
+    },
+    "/api/v1/collections/{uuid}/close": {
+      "$ref": "./oas/paths/path/collections/close.json"
+    },
+    "/api/v1/collections/{uuid}/audit": {
+      "$ref": "./oas/paths/path/collections/audit.json"
+    },
+    "/api/v1/collections/{uuid}/invoices": {
+      "$ref": "./oas/paths/path/collections/invoices.json"
+    },
+    "/api/v1/reports/collection/{uuid}": {
+      "$ref": "./oas/paths/path/reports/collection.json"
+    },
+    "/api/v1/reports/child/{uuid}": {
+      "$ref": "./oas/paths/path/reports/child.json"
+    },
+    "/api/v1/reports/class/{uuid}": {
+      "$ref": "./oas/paths/path/reports/class.json"
+    },
+    "/api/v1/chat/classes/{uuid}": {
+      "$ref": "./oas/paths/path/chat/class.json"
+    },
+    "/api/v1/chat/direct": {
+      "$ref": "./oas/paths/path/chat/direct.json"
+    },
+    "/api/v1/chat/direct/{uuid}": {
+      "$ref": "./oas/paths/path/chat/direct_user.json"
+    },
+    "/api/v1/chat/contacts": {
+      "$ref": "./oas/paths/path/chat/contacts.json"
+    },
+    "/api/v1/admin/users": {
+      "$ref": "./oas/paths/path/admin/users.json"
+    },
+    "/api/v1/admin/users/{uuid}/toggle-block": {
+      "$ref": "./oas/paths/path/admin/users_block.json"
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "CookieAuth": {
+        "$ref": "./oas/components/securitySchemes/CookieAuth.json"
+      }
+    },
+    "schemas": {
+      "SchoolClass": {
+        "$ref": "./oas/components/schemas/SchoolClass.json"
+      },
+      "ChatContact": {
+        "$ref": "./oas/components/schemas/ChatContact.json"
+      }
+    }
+  },
+  "security": [
+    {
+      "CookieAuth": []
+    }
+  ]
+}

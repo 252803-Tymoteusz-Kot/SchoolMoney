@@ -1,0 +1,36 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Class ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "child_uuid",
+      "in": "path",
+      "required": true,
+      "description": "Child ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Approve a pending child in the class (treasurer or owner)",
+    "responses": {
+      "200": {
+        "description": "Child approved in class"
+      }
+    },
+    "description": "Allowed for the class treasurer or the class owner."
+  }
+}
