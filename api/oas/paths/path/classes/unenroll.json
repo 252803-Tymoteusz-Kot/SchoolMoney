@@ -1,0 +1,42 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Class ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    {
+      "name": "child_uuid",
+      "in": "path",
+      "required": true,
+      "description": "Child ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "delete": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Unenroll child from class",
+    "responses": {
+      "200": {
+        "description": "Child unenrolled from class"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      }
+    },
+    "description": "Allowed for the class treasurer, the class owner or the child's parent."
+  }
+}

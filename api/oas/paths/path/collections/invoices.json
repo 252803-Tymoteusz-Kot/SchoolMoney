@@ -1,0 +1,26 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "List invoices / receipts for collection",
+    "responses": {
+      "200": {
+        "description": "Invoices list"
+      }
+    },
+    "description": "Invoices/receipts of the collection. One is created automatically with every treasurer payout (title = payout description, amount = payout amount); they cannot be added manually."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "get": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "List classes of the current user",
+    "responses": {
+      "200": {
+        "description": "List of classes",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "../../components/schemas/SchoolClass.json"
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "$ref": "../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../components/responses/403.json"
+      }
+    },
+    "description": "Classes the current user belongs to: owned (created) classes, classes they are the treasurer of, or where they have an APPROVED child (pending enrolments do not count). Administrators receive 403 - they have no insight into classes."
+  },
+  "post": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Create a new class (any parent), optionally becoming its treasurer",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "school_name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "access_code": {
+                "type": "string",
+                "description": "Optional; a random unique code (KLASAxxxxxx) is generated when empty"
+              },
+              "become_treasurer": {
+                "type": "boolean",
+                "default": true,
+                "description": "Whether the creator becomes the class treasurer right away. If false, the owner appoints a treasurer later with POST /api/v1/classes/{uuid}/treasurer."
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+        "description": "Class created successfully",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../components/schemas/SchoolClass.json"
+            }
+          }
+        }
+      },
+      "400": {
+        "$ref": "../../components/responses/400.json"
+      },
+      "401": {
+        "$ref": "../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../components/responses/403.json"
+      }
+    },
+    "description": "Any signed-in, non-administrator user can create a class and becomes its owner (`created_by`). Administrators receive 403. Duplicate access codes are rejected with 400."
+  }
+}

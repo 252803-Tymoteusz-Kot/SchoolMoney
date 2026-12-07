@@ -1,0 +1,54 @@
+{
+  "get": {
+    "tags": [
+      "Children & Parents"
+    ],
+    "summary": "List children connected to the logged-in parent",
+    "responses": {
+      "200": {
+        "description": "List of children"
+      }
+    }
+  },
+  "post": {
+    "tags": [
+      "Children & Parents"
+    ],
+    "summary": "Add a new child",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "first_name",
+              "last_name",
+              "birth_date"
+            ],
+            "properties": {
+              "first_name": {
+                "type": "string"
+              },
+              "last_name": {
+                "type": "string"
+              },
+              "avatar_url": {
+                "type": "string"
+              },
+              "birth_date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+        "description": "Child added successfully"
+      }
+    }
+  }
+}

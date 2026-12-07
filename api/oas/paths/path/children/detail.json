@@ -1,0 +1,47 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Child ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Children & Parents"
+    ],
+    "summary": "Get child details",
+    "responses": {
+      "200": {
+        "description": "Child details"
+      }
+    }
+  },
+  "put": {
+    "tags": [
+      "Children & Parents"
+    ],
+    "summary": "Update child details",
+    "responses": {
+      "200": {
+        "description": "Child updated successfully"
+      }
+    }
+  },
+  "delete": {
+    "tags": [
+      "Children & Parents"
+    ],
+    "summary": "Delete child",
+    "responses": {
+      "200": {
+        "description": "Child deleted successfully"
+      }
+    }
+  }
+}

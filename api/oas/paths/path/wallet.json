@@ -1,0 +1,17 @@
+{
+  "get": {
+    "tags": [
+      "Finances & Wallet"
+    ],
+    "summary": "Get user virtual wallet details and transaction history",
+    "responses": {
+      "200": {
+        "description": "Wallet details and transactions retrieved"
+      },
+      "403": {
+        "$ref": "../../components/responses/403.json"
+      }
+    },
+    "description": "Not available to administrators (403) - the administrator has no virtual or real bank account."
+  }
+}

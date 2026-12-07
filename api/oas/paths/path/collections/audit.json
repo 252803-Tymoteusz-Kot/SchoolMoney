@@ -1,0 +1,25 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Public audit log: who paid for whom, when, and all withdrawals",
+    "responses": {
+      "200": {
+        "description": "Audit log retrieved"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Pay the fee for one's own child (full or in instalments)",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "child_id",
+              "amount"
+            ],
+            "properties": {
+              "child_id": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Payment successful"
+      },
+      "400": {
+        "$ref": "../../../components/responses/400.json"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    },
+    "description": "Only the parent of the child may pay, and the child must be an approved member of the collection's class. Fees are \"binary\": the total paid for a child cannot exceed `amount_per_child` (instalments allowed). Administrators cannot pay (403). A closed collection rejects payments with 400. The amount is moved from the parent's virtual wallet to the collection sub-account.",
+    "parameters": [
+      {
+        "name": "uuid",
+        "in": "path",
+        "required": true,
+        "description": "Collection UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ]
+  }
+}

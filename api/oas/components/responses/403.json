@@ -1,0 +1,16 @@
+{
+  "description": "Forbidden - the user is authenticated but lacks the required role or class membership (e.g. not a member of the class, not the parent of the child, not the class owner, or an administrator accessing wallets, classes, collections or reports).",
+  "content": {
+    "application/json": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Forbidden"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "example": "Klasa 3A - SP nr 1"
+    },
+    "school_name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "access_code": {
+      "type": "string",
+      "example": "KLASA3A2026",
+      "description": "Code handed to parents to enrol a child"
+    },
+    "created_by": {
+      "type": "string",
+      "format": "uuid",
+      "nullable": true,
+      "description": "Owner (founder) of the class - the parent who created it"
+    },
+    "owner_name": {
+      "type": "string",
+      "description": "Owner's full name"
+    },
+    "treasurer_id": {
+      "type": "string",
+      "format": "uuid",
+      "nullable": true,
+      "description": "Class treasurer (Skarbnik); null until the owner appoints one"
+    },
+    "treasurer_name": {
+      "type": "string"
+    },
+    "treasurer_email": {
+      "type": "string"
+    },
+    "is_treasurer": {
+      "type": "boolean",
+      "description": "Whether the current user is the treasurer of this class"
+    },
+    "approved_children_count": {
+      "type": "integer"
+    },
+    "pending_children_count": {
+      "type": "integer"
+    },
+    "is_owner": {
+      "type": "boolean",
+      "description": "Whether the current user is the owner (founder) of this class"
+    }
+  },
+  "description": "School class (like a Teams team): created by a parent (owner), with an optional treasurer who manages collections."
+}
