@@ -1,0 +1,20 @@
+{
+  "name": "users_roles",
+  "comment": "Przypisanie ról do użytkowników (relacja N:M)",
+  "fields": [
+    {
+      "name": "user_id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id)"
+    },
+    {
+      "name": "role_id",
+      "type": "INT",
+      "primary_key": true,
+      "not_null": true,
+      "comment": "Klucz obcy do roles(id)"
+    }
+  ]
+}

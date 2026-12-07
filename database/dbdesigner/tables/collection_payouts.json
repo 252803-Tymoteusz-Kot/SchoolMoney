@@ -1,0 +1,51 @@
+{
+  "name": "collection_payouts",
+  "comment": "Wypłaty środków ze zbiórki realizowane przez skarbnika",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator wypłaty"
+    },
+    {
+      "name": "collection_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do collections(id)"
+    },
+    {
+      "name": "treasurer_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – skarbnik pobierający środki"
+    },
+    {
+      "name": "amount",
+      "type": "NUMERIC(10, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "check_constraint": "amount > 0",
+      "comment": "Wypłacona kwota ze subkonta"
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Uzasadnienie wypłaty / cel wydatku (np. faktura, bilety, zaliczka)"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas wykonania wypłaty"
+    }
+  ]
+}

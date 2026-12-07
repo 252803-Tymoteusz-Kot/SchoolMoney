@@ -1,0 +1,67 @@
+{
+  "name": "classes",
+  "comment": "Klasy szkolne zakładane przez rodziców (model jak w Teams): założyciel wyznacza skarbnika",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator klasy (UUID)"
+    },
+    {
+      "name": "name",
+      "type": "VARCHAR(100)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Nazwa klasy (np. 'Klasa 3A')"
+    },
+    {
+      "name": "school_name",
+      "type": "VARCHAR(255)",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Nazwa lub numer placówki szkolnej"
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Dodatkowy opis lub uwagi do klasy"
+    },
+    {
+      "name": "access_code",
+      "type": "VARCHAR(32)",
+      "primary_key": false,
+      "not_null": true,
+      "unique": true,
+      "comment": "Unikalny kod dostępu przekazywany rodzicom do zapisu"
+    },
+    {
+      "name": "treasurer_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": false,
+      "comment": "Klucz obcy do users(id) – skarbnik klasy wyznaczony przez założyciela (NULL oznacza klasę bez skarbnika)"
+    },
+    {
+      "name": "created_by",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": false,
+      "comment": "Klucz obcy do users(id) – założyciel (właściciel) klasy; dowolny rodzic może założyć klasę i wyznaczyć skarbnika"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data utworzenia klasy w systemie"
+    }
+  ]
+}
