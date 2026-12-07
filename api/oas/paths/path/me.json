@@ -1,0 +1,59 @@
+{
+  "get": {
+    "tags": [
+      "User Profile"
+    ],
+    "summary": "Get current user profile and balance",
+    "responses": {
+      "200": {
+        "description": "User profile retrieved successfully"
+      },
+      "401": {
+        "description": "Unauthorized"
+      }
+    },
+    "description": "For administrators `iban` is empty, `balance` is 0 and `external_iban` is empty - the administrator owns no bank account."
+  },
+  "put": {
+    "tags": [
+      "User Profile"
+    ],
+    "summary": "Update current user profile",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "surname": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "avatar_url": {
+                "type": "string"
+              },
+              "external_iban": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Profile updated successfully"
+      },
+      "401": {
+        "description": "Unauthorized"
+      }
+    },
+    "description": "`external_iban` is ignored for administrators."
+  }
+}

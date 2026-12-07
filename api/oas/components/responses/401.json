@@ -1,0 +1,13 @@
+{
+    "description": "Unauthorized - no valid session cookie was supplied (the user is not logged in or the session expired).",
+    "content": {
+        "application/json": {
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "Unauthorized" }
+                }
+            }
+        }
+    }
+}

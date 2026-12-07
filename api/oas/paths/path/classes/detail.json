@@ -1,0 +1,97 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Class ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Get class details and access code",
+    "responses": {
+      "200": {
+        "description": "Class details",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../../components/schemas/SchoolClass.json"
+            }
+          }
+        }
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    },
+    "description": "Members only (owner, treasurer or parent of an approved child)."
+  },
+  "put": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Update class details or access code",
+    "responses": {
+      "200": {
+        "description": "Class updated successfully",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../../components/schemas/SchoolClass.json"
+            }
+          }
+        }
+      },
+      "400": {
+        "$ref": "../../../components/responses/400.json"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    },
+    "description": "Allowed for the class owner or treasurer.",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "school_name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "access_code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

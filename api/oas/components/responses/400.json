@@ -1,0 +1,16 @@
+{
+  "description": "Bad Request - missing/invalid fields or a business rule was violated (e.g. payment exceeds the remaining fee, insufficient funds).",
+  "content": {
+    "application/json": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Kwota przekracza pozostałą do zapłaty składkę (100.00 zł)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "post": {
+    "tags": [
+      "Authentication"
+    ],
+    "summary": "Log in with email and password",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "email",
+              "password"
+            ],
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "password": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Login successful, session cookie created"
+      },
+      "400": {
+        "description": "Invalid body"
+      },
+      "401": {
+        "description": "Invalid credentials"
+      },
+      "403": {
+        "description": "Account blocked"
+      }
+    },
+    "security": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "get": {
+    "tags": [
+      "Chat"
+    ],
+    "summary": "People the current user can start a private conversation with",
+    "description": "Searchable contact list for private messages. Administrator: all active non-administrator users (relation `Użytkownik`). Others: the treasurer and owner of each of their classes and the parents of approved children in those classes (relation e.g. `Rodzic: Klasa 3A (Alicja, Jan)` so a parent can be found by a child's name), plus administrators (account support). Blocked users are excluded.",
+    "responses": {
+      "200": {
+        "description": "Contacts",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "../../../components/schemas/ChatContact.json"
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      }
+    }
+  }
+}

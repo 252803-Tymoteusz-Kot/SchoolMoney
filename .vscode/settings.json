@@ -1,0 +1,39 @@
+{
+    "editor.tabSize": 8,
+    "editor.autoIndent": "advanced",
+
+    "editor.guides.indentation": true,
+    "editor.guides.highlightActiveIndentation": true,
+
+    "files.trimTrailingWhitespace": false,
+
+    "explorer.compactFolders": false,
+
+    "files.exclude": {
+        "**/.git": false
+    },
+
+    "clangd.path": "clangd",
+
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/backend/cmake/build"
+    ],
+
+    "cmake.cmakePath": "cmake",
+
+    "cmake.sourceDirectory": "${workspaceFolder}/backend/cmake",
+
+    "cmake.generator": "Ninja",
+
+    "cmake.configureSettings": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+    },
+
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.automaticReconfigure": false,
+
+    "[c]": {
+        "editor.tabSize": 8
+    }
+}

@@ -1,0 +1,102 @@
+{
+  "get": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "List collections",
+    "parameters": [
+      {
+        "name": "class_id",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "description": "Filter by class UUID"
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "active",
+            "closed"
+          ]
+        },
+        "description": "Filter by status"
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "List of collections"
+      },
+      "403": {
+        "$ref": "../../components/responses/403.json"
+      }
+    },
+    "description": "Only collections of classes the user belongs to (owner, treasurer or parent of an approved child). Administrators receive 403."
+  },
+  "post": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Create a new collection for a class (Skarbnik only)",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "class_id",
+              "title",
+              "amount_per_child",
+              "start_date",
+              "end_date"
+            ],
+            "properties": {
+              "class_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "logo_url": {
+                "type": "string"
+              },
+              "amount_per_child": {
+                "type": "number"
+              },
+              "start_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "end_date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+        "description": "Collection created successfully with subaccount IBAN"
+      },
+      "400": {
+        "$ref": "../../components/responses/400.json"
+      },
+      "401": {
+        "$ref": "../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../components/responses/403.json"
+      }
+    },
+    "description": "Only the treasurer of the class can create a collection. Administrators receive 403. The logo is generated automatically by the client from the title (`logo_url` is optional and normally empty)."
+  }
+}

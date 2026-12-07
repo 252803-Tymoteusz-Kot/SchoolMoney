@@ -1,0 +1,13 @@
+{
+  "get": {
+    "tags": [
+      "Chat"
+    ],
+    "summary": "Get 1-on-1 direct message conversations",
+    "responses": {
+      "200": {
+        "description": "Direct message threads"
+      }
+    }
+  }
+}

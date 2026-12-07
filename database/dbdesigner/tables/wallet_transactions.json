@@ -1,0 +1,74 @@
+{
+  "name": "wallet_transactions",
+  "comment": "Historia operacji finansowych na rachunkach użytkowników i subkontach",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator transakcji"
+    },
+    {
+      "name": "user_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – właściciel wirtualnego rachunku"
+    },
+    {
+      "name": "collection_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": false,
+      "comment": "Opcjonalny klucz obcy do collections(id) w przypadku operacji powiązanej ze zbiórką"
+    },
+    {
+      "name": "type",
+      "type": "VARCHAR(35)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Typ operacji: topup | collection_payment | collection_refund | collection_withdrawal | collection_deposit_back | external_transfer"
+    },
+    {
+      "name": "amount",
+      "type": "NUMERIC(10, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Kwota operacji (wartość dodatnia = uznanie, ujemna = obciążenie)"
+    },
+    {
+      "name": "source_iban",
+      "type": "VARCHAR(34)",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Rachunek źródłowy transakcji"
+    },
+    {
+      "name": "destination_iban",
+      "type": "VARCHAR(34)",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Rachunek docelowy transakcji"
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Tytuł / opis operacji księgowej"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas wykonania księgowania"
+    }
+  ]
+}

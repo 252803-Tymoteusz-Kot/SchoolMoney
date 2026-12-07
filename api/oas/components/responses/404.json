@@ -1,0 +1,16 @@
+{
+  "description": "Not Found - the requested resource (class, child, collection, payment, user, ...) does not exist.",
+  "content": {
+    "application/json": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Not Found"
+          }
+        }
+      }
+    }
+  }
+}

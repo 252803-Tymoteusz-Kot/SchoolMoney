@@ -1,0 +1,47 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Child ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "get": {
+    "tags": [
+      "Reporting (Raportowanie)"
+    ],
+    "summary": "Financial report for a specific child across all collections",
+    "responses": {
+      "200": {
+        "description": "Child report"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    },
+    "description": "Access: the child's parent, or the owner/treasurer of a class the child is enrolled in. Administrators receive 403.",
+    "parameters": [
+      {
+        "name": "uuid",
+        "in": "path",
+        "required": true,
+        "description": "Child UUID",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ]
+  }
+}

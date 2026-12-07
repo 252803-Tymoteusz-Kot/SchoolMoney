@@ -1,0 +1,13 @@
+{
+  "post": {
+    "tags": [
+      "Authentication"
+    ],
+    "summary": "Log out and clear session cookie",
+    "responses": {
+      "200": {
+        "description": "Logged out successfully"
+      }
+    }
+  }
+}

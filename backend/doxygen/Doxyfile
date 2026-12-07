@@ -1,0 +1,9 @@
+@INCLUDE_PATH = config
+@INCLUDE = doxy_project.conf
+@INCLUDE = doxy_build.conf
+@INCLUDE = doxy_warnings.conf
+@INCLUDE = doxy_input.conf
+@INCLUDE = doxy_source_browsing.conf
+@INCLUDE = doxy_html.conf
+@INCLUDE = doxy_docbook.conf
+@INCLUDE = doxy_preprocessor.conf

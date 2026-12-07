@@ -1,0 +1,114 @@
+{
+  "name": "collections",
+  "comment": "Zbiórki celowe z dedykowanymi subkontami bankowymi",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator zbiórki (UUID)"
+    },
+    {
+      "name": "class_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do classes(id) – klasa, w której prowadzona jest zbiórka"
+    },
+    {
+      "name": "author_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – skarbnik prowadzący zbiórkę"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR(255)",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Tytuł zbiórki (np. 'Wycieczka do teatru', 'Komitet rodzicielski')"
+    },
+    {
+      "name": "description",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Szczegółowy opis celu zbiórki i terminu realizacji"
+    },
+    {
+      "name": "logo_url",
+      "type": "TEXT",
+      "primary_key": false,
+      "not_null": false,
+      "default": "''",
+      "comment": "Opcjonalna ikona / logo zbiórki"
+    },
+    {
+      "name": "amount_per_child",
+      "type": "NUMERIC(10, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "check_constraint": "amount_per_child > 0",
+      "comment": "Wymagana kwota składki przypadająca na jedno dziecko"
+    },
+    {
+      "name": "start_date",
+      "type": "DATE",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Data rozpoczęcia zbierania wpłat"
+    },
+    {
+      "name": "end_date",
+      "type": "DATE",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Termin ostateczny wpłat"
+    },
+    {
+      "name": "iban",
+      "type": "VARCHAR(34)",
+      "primary_key": false,
+      "not_null": true,
+      "unique": true,
+      "comment": "Dedykowany unikalny numer subkonta bankowego zbiórki (NRB)"
+    },
+    {
+      "name": "balance",
+      "type": "NUMERIC(12, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "default": "0.00",
+      "check_constraint": "balance >= 0",
+      "comment": "Bieżące saldo zebranych środków na subkoncie zbiórki"
+    },
+    {
+      "name": "is_closed",
+      "type": "BOOLEAN",
+      "primary_key": false,
+      "not_null": true,
+      "default": "FALSE",
+      "comment": "Flaga zamknięcia zbiórki (rozliczona, ewentualny zwrot nadwyżki)"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas utworzenia zbiórki"
+    },
+    {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas ostatniej zmiany parametrów zbiórki"
+    }
+  ]
+}

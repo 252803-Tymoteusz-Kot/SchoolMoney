@@ -1,0 +1,59 @@
+{
+  "name": "collection_payments",
+  "comment": "Ewidencja wpłat rodziców na rzecz zbiórek za konkretne dzieci",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator wpłaty"
+    },
+    {
+      "name": "collection_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do collections(id)"
+    },
+    {
+      "name": "payer_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do users(id) – rodzic dokonujący płatności"
+    },
+    {
+      "name": "child_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do children(id) – uczeń, za którego wnoszona jest opłata"
+    },
+    {
+      "name": "amount",
+      "type": "NUMERIC(10, 2)",
+      "primary_key": false,
+      "not_null": true,
+      "check_constraint": "amount > 0",
+      "comment": "Kwota wniesionej wpłaty (raty lub całości)"
+    },
+    {
+      "name": "paid_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas zaksięgowania wpłaty"
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "primary_key": false,
+      "not_null": true,
+      "default": "'completed'",
+      "comment": "Status wpłaty: completed | refunded"
+    }
+  ]
+}

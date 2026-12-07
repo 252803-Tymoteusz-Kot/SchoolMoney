@@ -1,0 +1,44 @@
+{
+  "name": "class_memberships",
+  "comment": "Przynależność dzieci do klas oraz status akceptacji zgłoszenia",
+  "fields": [
+    {
+      "name": "id",
+      "type": "UUID",
+      "primary_key": true,
+      "not_null": true,
+      "default": "gen_random_uuid()",
+      "comment": "Identyfikator wpisu przynależności"
+    },
+    {
+      "name": "class_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do classes(id)"
+    },
+    {
+      "name": "child_id",
+      "type": "UUID",
+      "primary_key": false,
+      "not_null": true,
+      "comment": "Klucz obcy do children(id)"
+    },
+    {
+      "name": "status",
+      "type": "VARCHAR(20)",
+      "primary_key": false,
+      "not_null": true,
+      "default": "'approved'",
+      "comment": "Status zgłoszenia: pending | approved | rejected | withdrawn"
+    },
+    {
+      "name": "joined_at",
+      "type": "TIMESTAMPTZ",
+      "primary_key": false,
+      "not_null": true,
+      "default": "NOW()",
+      "comment": "Data i czas zgłoszenia do klasy"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Class ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Classes & Treasurers"
+    ],
+    "summary": "Appoint (or change) the class treasurer (class owner only)",
+    "description": "Only the owner (founder) of the class may appoint the treasurer. The new treasurer must be the owner themself or a parent of an approved child of the class, must not be blocked and must not be an administrator. Open (not closed) collections are transferred to the new treasurer; the `treasurer` role is synchronised automatically.",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "user_id"
+            ],
+            "properties": {
+              "user_id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "User to appoint as treasurer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Updated class",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../../../components/schemas/SchoolClass.json"
+            }
+          }
+        }
+      },
+      "400": {
+        "$ref": "../../../components/responses/400.json"
+      },
+      "401": {
+        "$ref": "../../../components/responses/401.json"
+      },
+      "403": {
+        "$ref": "../../../components/responses/403.json"
+      },
+      "404": {
+        "$ref": "../../../components/responses/404.json"
+      }
+    }
+  }
+}

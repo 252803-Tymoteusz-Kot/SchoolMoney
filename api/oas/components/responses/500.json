@@ -1,0 +1,13 @@
+{
+    "description": "Internal Server Error - an unexpected backend or database error occurred. The response body carries a generic message; details are written to the server log.",
+    "content": {
+        "application/json": {
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "error": { "type": "string", "example": "Internal Server Error" }
+                }
+            }
+        }
+    }
+}

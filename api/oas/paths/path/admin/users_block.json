@@ -1,0 +1,25 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "User ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Admin Panel"
+    ],
+    "summary": "Block or unblock user account",
+    "responses": {
+      "200": {
+        "description": "User status toggled"
+      }
+    }
+  }
+}

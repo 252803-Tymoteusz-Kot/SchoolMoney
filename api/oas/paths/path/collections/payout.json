@@ -1,0 +1,48 @@
+{
+  "parameters": [
+    {
+      "name": "uuid",
+      "in": "path",
+      "required": true,
+      "description": "Collection ID (UUID)",
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  ],
+  "post": {
+    "tags": [
+      "Collections (Zbiórki)"
+    ],
+    "summary": "Treasurer withdraws funds from collection (e.g. advance for event)",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "amount",
+              "description"
+            ],
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Payout processed to treasurer wallet"
+      }
+    },
+    "description": "Moves money from the collection sub-account to the treasurer's wallet and automatically creates the matching invoice/receipt. Not allowed once the collection is closed."
+  }
+}

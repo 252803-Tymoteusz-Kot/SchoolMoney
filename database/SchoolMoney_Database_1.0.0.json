@@ -1,0 +1,1146 @@
+{
+  "$schema": "https://dbdesigner.net/schema/v1.json",
+  "database": {
+    "name": "schoolmoney",
+    "description": "SchoolMoney - School Class Financial Collections Management Relational Database Schema (parent-managed classes, migration 003)",
+    "version": "1.0.0",
+    "engine": "postgresql",
+    "charset": "UTF8",
+    "tables": [
+      {
+        "name": "roles",
+        "comment": "Słownik ról użytkowników w systemie (admin, treasurer, parent)",
+        "fields": [
+          {
+            "name": "id",
+            "type": "SERIAL",
+            "primary_key": true,
+            "not_null": true,
+            "increment": true,
+            "comment": "Klucz główny roli"
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "not_null": true,
+            "unique": true,
+            "comment": "Unikalna nazwa roli: admin | treasurer | parent"
+          }
+        ]
+      },
+      {
+        "name": "users",
+        "comment": "Konta użytkowników (rodzice, skarbnicy klasowi, administrator systemu)",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator użytkownika (UUIDv4)"
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "not_null": true,
+            "unique": true,
+            "comment": "Adres e-mail (login użytkownika, porównywany case-insensitive)"
+          },
+          {
+            "name": "password_hash",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Hash hasła w formacie bcrypt (crypt z gen_salt 'bf', 10)"
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Imię użytkownika"
+          },
+          {
+            "name": "surname",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Nazwisko użytkownika"
+          },
+          {
+            "name": "avatar_url",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "URL lub identyfikator avatara użytkownika"
+          },
+          {
+            "name": "phone",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Numer telefonu kontaktowego"
+          },
+          {
+            "name": "iban",
+            "type": "VARCHAR(34)",
+            "primary_key": false,
+            "not_null": false,
+            "unique": true,
+            "comment": "Wirtualny numer rachunku rozliczeniowego w systemie (polski format NRB); NULL dla administratora, który nie posiada rachunku"
+          },
+          {
+            "name": "balance",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "default": "0.00",
+            "check_constraint": "balance >= 0",
+            "comment": "Dostępne saldo środków w wirtualnym portfelu (wymóg >= 0)"
+          },
+          {
+            "name": "external_iban",
+            "type": "VARCHAR(34)",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Numer zewnętrznego rachunku bankowego do wypłat (puste dla administratora)"
+          },
+          {
+            "name": "is_blocked",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "not_null": true,
+            "default": "FALSE",
+            "comment": "Flaga blokady konta przez administratora (blokuje logowanie i sesje)"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas rejestracji konta"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas ostatniej aktualizacji profilu"
+          }
+        ]
+      },
+      {
+        "name": "users_roles",
+        "comment": "Przypisanie ról do użytkowników (relacja N:M)",
+        "fields": [
+          {
+            "name": "user_id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id)"
+          },
+          {
+            "name": "role_id",
+            "type": "INT",
+            "primary_key": true,
+            "not_null": true,
+            "comment": "Klucz obcy do roles(id)"
+          }
+        ]
+      },
+      {
+        "name": "sessions",
+        "comment": "Aktywne sesje logowania użytkowników",
+        "fields": [
+          {
+            "name": "token",
+            "type": "VARCHAR(255)",
+            "primary_key": true,
+            "not_null": true,
+            "comment": "Kryptograficznie losowy token sesji (48 hex chars w ciasteczku)"
+          },
+          {
+            "name": "user_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id)"
+          },
+          {
+            "name": "expires_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Termin wygaśnięcia sesji (odnawiany o 12h przy aktywności)"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Czas nawiązania sesji"
+          }
+        ]
+      },
+      {
+        "name": "classes",
+        "comment": "Klasy szkolne zakładane przez rodziców (model jak w Teams): założyciel wyznacza skarbnika",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator klasy (UUID)"
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Nazwa klasy (np. 'Klasa 3A')"
+          },
+          {
+            "name": "school_name",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Nazwa lub numer placówki szkolnej"
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Dodatkowy opis lub uwagi do klasy"
+          },
+          {
+            "name": "access_code",
+            "type": "VARCHAR(32)",
+            "primary_key": false,
+            "not_null": true,
+            "unique": true,
+            "comment": "Unikalny kod dostępu przekazywany rodzicom do zapisu"
+          },
+          {
+            "name": "treasurer_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": false,
+            "comment": "Klucz obcy do users(id) – skarbnik klasy wyznaczony przez założyciela (NULL oznacza klasę bez skarbnika)"
+          },
+          {
+            "name": "created_by",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": false,
+            "comment": "Klucz obcy do users(id) – założyciel (właściciel) klasy; dowolny rodzic może założyć klasę i wyznaczyć skarbnika"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data utworzenia klasy w systemie"
+          }
+        ]
+      },
+      {
+        "name": "children",
+        "comment": "Profile dzieci/uczniów przypisanych do kont rodziców",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator dziecka (UUID)"
+          },
+          {
+            "name": "parent_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – rodzic dziecka"
+          },
+          {
+            "name": "first_name",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Imię dziecka"
+          },
+          {
+            "name": "last_name",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Nazwisko dziecka"
+          },
+          {
+            "name": "avatar_url",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Zdjęcie legitymacyjne / avatar dziecka"
+          },
+          {
+            "name": "birth_date",
+            "type": "DATE",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Data urodzenia dziecka"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data utworzenia profilu dziecka"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data ostatniej modyfikacji danych dziecka"
+          }
+        ]
+      },
+      {
+        "name": "class_memberships",
+        "comment": "Przynależność dzieci do klas oraz status akceptacji zgłoszenia",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator wpisu przynależności"
+          },
+          {
+            "name": "class_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do classes(id)"
+          },
+          {
+            "name": "child_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do children(id)"
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "not_null": true,
+            "default": "'approved'",
+            "comment": "Status zgłoszenia: pending | approved | rejected | withdrawn"
+          },
+          {
+            "name": "joined_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas zgłoszenia do klasy"
+          }
+        ]
+      },
+      {
+        "name": "collections",
+        "comment": "Zbiórki celowe z dedykowanymi subkontami bankowymi",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator zbiórki (UUID)"
+          },
+          {
+            "name": "class_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do classes(id) – klasa, w której prowadzona jest zbiórka"
+          },
+          {
+            "name": "author_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – skarbnik prowadzący zbiórkę"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Tytuł zbiórki (np. 'Wycieczka do teatru', 'Komitet rodzicielski')"
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Szczegółowy opis celu zbiórki i terminu realizacji"
+          },
+          {
+            "name": "logo_url",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Opcjonalna ikona / logo zbiórki"
+          },
+          {
+            "name": "amount_per_child",
+            "type": "NUMERIC(10, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "check_constraint": "amount_per_child > 0",
+            "comment": "Wymagana kwota składki przypadająca na jedno dziecko"
+          },
+          {
+            "name": "start_date",
+            "type": "DATE",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Data rozpoczęcia zbierania wpłat"
+          },
+          {
+            "name": "end_date",
+            "type": "DATE",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Termin ostateczny wpłat"
+          },
+          {
+            "name": "iban",
+            "type": "VARCHAR(34)",
+            "primary_key": false,
+            "not_null": true,
+            "unique": true,
+            "comment": "Dedykowany unikalny numer subkonta bankowego zbiórki (NRB)"
+          },
+          {
+            "name": "balance",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "default": "0.00",
+            "check_constraint": "balance >= 0",
+            "comment": "Bieżące saldo zebranych środków na subkoncie zbiórki"
+          },
+          {
+            "name": "is_closed",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "not_null": true,
+            "default": "FALSE",
+            "comment": "Flaga zamknięcia zbiórki (rozliczona, ewentualny zwrot nadwyżki)"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas utworzenia zbiórki"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas ostatniej zmiany parametrów zbiórki"
+          }
+        ]
+      },
+      {
+        "name": "collection_payments",
+        "comment": "Ewidencja wpłat rodziców na rzecz zbiórek za konkretne dzieci",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator wpłaty"
+          },
+          {
+            "name": "collection_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do collections(id)"
+          },
+          {
+            "name": "payer_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – rodzic dokonujący płatności"
+          },
+          {
+            "name": "child_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do children(id) – uczeń, za którego wnoszona jest opłata"
+          },
+          {
+            "name": "amount",
+            "type": "NUMERIC(10, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "check_constraint": "amount > 0",
+            "comment": "Kwota wniesionej wpłaty (raty lub całości)"
+          },
+          {
+            "name": "paid_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas zaksięgowania wpłaty"
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "not_null": true,
+            "default": "'completed'",
+            "comment": "Status wpłaty: completed | refunded"
+          }
+        ]
+      },
+      {
+        "name": "collection_payouts",
+        "comment": "Wypłaty środków ze zbiórki realizowane przez skarbnika",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator wypłaty"
+          },
+          {
+            "name": "collection_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do collections(id)"
+          },
+          {
+            "name": "treasurer_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – skarbnik pobierający środki"
+          },
+          {
+            "name": "amount",
+            "type": "NUMERIC(10, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "check_constraint": "amount > 0",
+            "comment": "Wypłacona kwota ze subkonta"
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Uzasadnienie wypłaty / cel wydatku (np. faktura, bilety, zaliczka)"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas wykonania wypłaty"
+          }
+        ]
+      },
+      {
+        "name": "collection_invoices",
+        "comment": "Faktury i rachunki potwierdzające wydatki skarbnika ze zbiórki",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator rachunku/faktury"
+          },
+          {
+            "name": "collection_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do collections(id)"
+          },
+          {
+            "name": "uploader_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – skarbnik wprowadzający dokument"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Tytuł / numer dokumentu rozliczeniowego"
+          },
+          {
+            "name": "amount",
+            "type": "NUMERIC(10, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "check_constraint": "amount >= 0",
+            "comment": "Kwota potwierdzonego wydatku"
+          },
+          {
+            "name": "file_url",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Opcjonalny link do załącznika / generowanego PDF"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data wystawienia dokumentu w systemie"
+          }
+        ]
+      },
+      {
+        "name": "wallet_transactions",
+        "comment": "Historia operacji finansowych na rachunkach użytkowników i subkontach",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator transakcji"
+          },
+          {
+            "name": "user_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – właściciel wirtualnego rachunku"
+          },
+          {
+            "name": "collection_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": false,
+            "comment": "Opcjonalny klucz obcy do collections(id) w przypadku operacji powiązanej ze zbiórką"
+          },
+          {
+            "name": "type",
+            "type": "VARCHAR(35)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Typ operacji: topup | collection_payment | collection_refund | collection_withdrawal | collection_deposit_back | external_transfer"
+          },
+          {
+            "name": "amount",
+            "type": "NUMERIC(10, 2)",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Kwota operacji (wartość dodatnia = uznanie, ujemna = obciążenie)"
+          },
+          {
+            "name": "source_iban",
+            "type": "VARCHAR(34)",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Rachunek źródłowy transakcji"
+          },
+          {
+            "name": "destination_iban",
+            "type": "VARCHAR(34)",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Rachunek docelowy transakcji"
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": false,
+            "default": "''",
+            "comment": "Tytuł / opis operacji księgowej"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas wykonania księgowania"
+          }
+        ]
+      },
+      {
+        "name": "chat_messages",
+        "comment": "Wiadomości komunikatora (czat klasy oraz prywatne wątki użytkowników)",
+        "fields": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "primary_key": true,
+            "not_null": true,
+            "default": "gen_random_uuid()",
+            "comment": "Identyfikator wiadomości"
+          },
+          {
+            "name": "class_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": false,
+            "comment": "Klucz obcy do classes(id) dla wiadomości na kanale klasowym"
+          },
+          {
+            "name": "sender_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Klucz obcy do users(id) – nadawca wiadomości"
+          },
+          {
+            "name": "recipient_id",
+            "type": "UUID",
+            "primary_key": false,
+            "not_null": false,
+            "comment": "Klucz obcy do users(id) dla bezpośrednich wiadomości prywatnych"
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "primary_key": false,
+            "not_null": true,
+            "comment": "Treść wiadomości"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "primary_key": false,
+            "not_null": true,
+            "default": "NOW()",
+            "comment": "Data i czas wysłania wiadomości"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fk_users_roles_user",
+        "table": "users_roles",
+        "field": "user_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Przypisanie ról użytkownikowi"
+      },
+      {
+        "name": "fk_users_roles_role",
+        "table": "users_roles",
+        "field": "role_id",
+        "referenced_table": "roles",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Rola ze słownika ról"
+      },
+      {
+        "name": "fk_sessions_user",
+        "table": "sessions",
+        "field": "user_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Sesja przypisana do użytkownika"
+      },
+      {
+        "name": "fk_classes_treasurer",
+        "table": "classes",
+        "field": "treasurer_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "comment": "Skarbnik klasy wyznaczony przez założyciela (może być NULL przed wyznaczeniem)"
+      },
+      {
+        "name": "fk_classes_created_by",
+        "table": "classes",
+        "field": "created_by",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL",
+        "comment": "Rodzic, który założył klasę (właściciel)"
+      },
+      {
+        "name": "fk_children_parent",
+        "table": "children",
+        "field": "parent_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Rodzic / opiekun dziecka"
+      },
+      {
+        "name": "fk_class_memberships_class",
+        "table": "class_memberships",
+        "field": "class_id",
+        "referenced_table": "classes",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Klasa, do której zapisane jest dziecko"
+      },
+      {
+        "name": "fk_class_memberships_child",
+        "table": "class_memberships",
+        "field": "child_id",
+        "referenced_table": "children",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Dziecko zapisane do klasy"
+      },
+      {
+        "name": "fk_collections_class",
+        "table": "collections",
+        "field": "class_id",
+        "referenced_table": "classes",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Klasa organizująca zbiórkę"
+      },
+      {
+        "name": "fk_collections_author",
+        "table": "collections",
+        "field": "author_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "comment": "Skarbnik tworzący i rozliczający zbiórkę"
+      },
+      {
+        "name": "fk_collection_payments_collection",
+        "table": "collection_payments",
+        "field": "collection_id",
+        "referenced_table": "collections",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Zbiórka, na którą wniesiono opłatę"
+      },
+      {
+        "name": "fk_collection_payments_payer",
+        "table": "collection_payments",
+        "field": "payer_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "comment": "Rodzic wnoszący płatność"
+      },
+      {
+        "name": "fk_collection_payments_child",
+        "table": "collection_payments",
+        "field": "child_id",
+        "referenced_table": "children",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "comment": "Uczeń, którego dotyczy wpłata"
+      },
+      {
+        "name": "fk_collection_payouts_collection",
+        "table": "collection_payouts",
+        "field": "collection_id",
+        "referenced_table": "collections",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Zbiórka, z której następuje wypłata"
+      },
+      {
+        "name": "fk_collection_payouts_treasurer",
+        "table": "collection_payouts",
+        "field": "treasurer_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "comment": "Skarbnik realizujący wypłatę środków"
+      },
+      {
+        "name": "fk_collection_invoices_collection",
+        "table": "collection_invoices",
+        "field": "collection_id",
+        "referenced_table": "collections",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Zbiórka rozliczana fakturą/rachunkiem"
+      },
+      {
+        "name": "fk_collection_invoices_uploader",
+        "table": "collection_invoices",
+        "field": "uploader_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "comment": "Skarbnik rejestrujący dokument kosztowy"
+      },
+      {
+        "name": "fk_wallet_transactions_user",
+        "table": "wallet_transactions",
+        "field": "user_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Właściciel wirtualnego konta transakcji"
+      },
+      {
+        "name": "fk_wallet_transactions_collection",
+        "table": "wallet_transactions",
+        "field": "collection_id",
+        "referenced_table": "collections",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "SET NULL",
+        "comment": "Zbiórka powiązana z transakcją (jeśli dotyczy)"
+      },
+      {
+        "name": "fk_chat_messages_class",
+        "table": "chat_messages",
+        "field": "class_id",
+        "referenced_table": "classes",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Klasa, w której opublikowano wiadomość"
+      },
+      {
+        "name": "fk_chat_messages_sender",
+        "table": "chat_messages",
+        "field": "sender_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Nadawca wiadomości na czacie"
+      },
+      {
+        "name": "fk_chat_messages_recipient",
+        "table": "chat_messages",
+        "field": "recipient_id",
+        "referenced_table": "users",
+        "referenced_field": "id",
+        "cardinality": "many_to_one",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "comment": "Odbiorca wiadomości bezpośredniej"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "idx_users_email",
+        "table": "users",
+        "columns": [
+          "email"
+        ],
+        "unique": true,
+        "comment": "Szybkie logowanie użytkowników"
+      },
+      {
+        "name": "idx_classes_treasurer",
+        "table": "classes",
+        "columns": [
+          "treasurer_id"
+        ],
+        "unique": false,
+        "comment": "Filtrowanie klas wg przypisanego skarbnika"
+      },
+      {
+        "name": "idx_classes_created_by",
+        "table": "classes",
+        "columns": [
+          "created_by"
+        ],
+        "unique": false,
+        "comment": "Klasy założone przez danego rodzica"
+      },
+      {
+        "name": "idx_children_parent",
+        "table": "children",
+        "columns": [
+          "parent_id"
+        ],
+        "unique": false,
+        "comment": "Pobieranie listy dzieci danego rodzica"
+      },
+      {
+        "name": "idx_class_memberships_class",
+        "table": "class_memberships",
+        "columns": [
+          "class_id"
+        ],
+        "unique": false,
+        "comment": "Lista uczniów zapisanych do danej klasy"
+      },
+      {
+        "name": "idx_class_memberships_child",
+        "table": "class_memberships",
+        "columns": [
+          "child_id"
+        ],
+        "unique": false,
+        "comment": "Wyszukiwanie klas ucznia"
+      },
+      {
+        "name": "idx_class_memberships_unique",
+        "table": "class_memberships",
+        "columns": [
+          "class_id",
+          "child_id"
+        ],
+        "unique": true,
+        "comment": "Zapobieganie dublowaniu ucznia w tej samej klasie"
+      },
+      {
+        "name": "idx_collections_class",
+        "table": "collections",
+        "columns": [
+          "class_id"
+        ],
+        "unique": false,
+        "comment": "Zbiórki utworzone w danej klasie"
+      },
+      {
+        "name": "idx_collection_payments_collection",
+        "table": "collection_payments",
+        "columns": [
+          "collection_id"
+        ],
+        "unique": false,
+        "comment": "Wpłaty zarejestrowane dla danej zbiórki"
+      },
+      {
+        "name": "idx_collection_payments_child",
+        "table": "collection_payments",
+        "columns": [
+          "child_id"
+        ],
+        "unique": false,
+        "comment": "Wpłaty przypisane do danego dziecka"
+      },
+      {
+        "name": "idx_wallet_transactions_user",
+        "table": "wallet_transactions",
+        "columns": [
+          "user_id"
+        ],
+        "unique": false,
+        "comment": "Historia rachunku i salda użytkownika"
+      },
+      {
+        "name": "idx_chat_messages_class",
+        "table": "chat_messages",
+        "columns": [
+          "class_id"
+        ],
+        "unique": false,
+        "comment": "Wiadomości na czacie klasowym"
+      },
+      {
+        "name": "idx_chat_messages_direct",
+        "table": "chat_messages",
+        "columns": [
+          "sender_id",
+          "recipient_id"
+        ],
+        "unique": false,
+        "comment": "Wiadomości w konwersacji bezpośredniej"
+      }
+    ]
+  }
+}
