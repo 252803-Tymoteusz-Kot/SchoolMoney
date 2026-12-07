@@ -1,0 +1,16 @@
+{
+       "recommendations":
+       [
+              "batyan-soft.fast-tasks",
+              "llvm-vs-code-extensions.vscode-clangd",
+              "ms-vscode.cmake-tools",
+              "webfreak.debug",
+              "svelte.svelte-vscode",
+              "bradlc.vscode-tailwindcss",
+              "cschlosser.doxdocgen",
+              "vscode-icons-team.vscode-icons",
+              "ms-vscode-remote.remote-wsl",
+              "42crunch.vscode-openapi",
+              "tomoki1207.pdf"
+       ]
+}

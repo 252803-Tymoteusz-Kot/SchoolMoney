@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "gdb",
+            "request": "launch",
+            "name": "Launch SchoolMoney Server",
+            "target": "${workspaceFolder}/schoolmoney_app",
+            "cwd": "${workspaceFolder}",
+            "valuesFormatting": "parseText",
+            "preLaunchTask": "reconfigure schoolmoney_app",
+            "environment": [
+                { "name": "SCHOOLMONEY_SERVER_PORT", "value": "8443" },
+                { "name": "SCHOOLMONEY_HTTP_REDIRECT_PORT", "value": "8080" },
+                { "name": "DB_NAME", "value": "schoolmoney" },
+                { "name": "DB_USER", "value": "schoolmoney_user" },
+                { "name": "DB_PASSWORD", "value": "1234" },
+                { "name": "DB_HOST", "value": "localhost" },
+                { "name": "DB_PORT", "value": "5432" }
+            ]
+        }
+    ]
+}

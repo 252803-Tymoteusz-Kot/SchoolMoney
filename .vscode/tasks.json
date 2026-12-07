@@ -1,0 +1,304 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        // ---------------------------------------------------------------
+        // Visible tasks (Terminal -> Run Task...): the everyday dev flow
+        // ---------------------------------------------------------------
+        {
+            "label": "INITIAL CONFIGURATION (CLICK ME!)",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "CMake Clean Backend",
+                "bootstrap project",
+                "Database Setup (Local)",
+                "Generate TLS Certificate",
+                "CMake Configure Backend",
+                "Restart Clangd LSP",
+                "Bun Install Frontend",
+                "Bun Build Frontend",
+                "Api Generate Specs",
+                "Restart Svelte LSP"
+            ],
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Run Locally",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "CMake Configure Backend",
+                "CMake Build Backend",
+                "Bun Build Frontend",
+                "run schoolmoney_app"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Database Reset (Local)",
+            "type": "shell",
+            "command": "${workspaceFolder}/setup/dbreset.bash",
+            "presentation": {
+                "group": "database"
+            },
+            "problemMatcher": []
+        },
+
+        {
+            "label": "CLEAN WHOLE PROJECT",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Docs Clean Backend",
+                "CMake Clean Backend",
+                "Restart Clangd LSP",
+                "Restart Svelte LSP",
+                "Bun Clean Frontend"
+            ],
+            "problemMatcher": []
+        },
+
+        {
+            "label": "RESET SYSTEM (uninstall bootstrap, pacman)",
+            "detail": "Usuwa bazę, PostgreSQL, pakiety z bootstrap.bash (pacman -Rns), Bun i artefakty projektu. Pyta o potwierdzenie.",
+            "type": "shell",
+            "command": "${workspaceFolder}/setup/reset_system.bash",
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+
+        // ---------------------------------------------------------------
+        // Hidden building blocks (used by the tasks above / launch.json)
+        // ---------------------------------------------------------------
+        {
+            "label": "bootstrap project",
+            "type": "shell",
+            "command": "${workspaceFolder}/bootstrap.bash",
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Database Setup (Local)",
+            "type": "shell",
+            "command": "${workspaceFolder}/setup/dbsetup.bash",
+            "presentation": {
+                "group": "database"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Database Clear Data (Local)",
+            "type": "shell",
+            "command": "${workspaceFolder}/setup/clear_data.bash",
+            "presentation": {
+                "group": "database"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Generate TLS Certificate",
+            "type": "shell",
+            "command": "${workspaceFolder}/setup/gen_cert.bash",
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "CMake Configure Backend",
+            "type": "shell",
+            "command": "GEN=\"\"; if command -v ninja >/dev/null 2>&1; then GEN=\"-G Ninja\"; fi; if [ -f \"${workspaceFolder}/backend/cmake/build/CMakeCache.txt\" ] && ! grep -q \"${workspaceFolder}\" \"${workspaceFolder}/backend/cmake/build/CMakeCache.txt\"; then rm -rf \"${workspaceFolder}/backend/cmake/build\"; fi; cmake -S \"${workspaceFolder}/backend/cmake\" -B \"${workspaceFolder}/backend/cmake/build\" $GEN -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "options": {
+                "env": {
+                    "TMPDIR": "/var/tmp"
+                }
+            },
+            "presentation": {
+                "group": "backend-cmake"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "CMake Build Backend",
+            "type": "shell",
+            "command": "cmake --build ${workspaceFolder}/backend/cmake/build",
+            "options": {
+                "env": {
+                    "TMPDIR": "/var/tmp"
+                }
+            },
+            "presentation": {
+                "group": "backend-cmake"
+            },
+            "hide": true,
+            "problemMatcher": ["$gcc"]
+        },
+
+        {
+            "label": "CMake Clean Backend",
+            "type": "shell",
+            "command": "rm -rf \"${workspaceFolder}/backend/cmake/build\" \"${workspaceFolder}/server.log\" \"${workspaceFolder}/schoolmoney_app\" 2>/dev/null || (command -v docker >/dev/null 2>&1 && docker run --rm -v \"${workspaceFolder}:/app\" alpine rm -rf /app/backend/cmake/build /app/server.log /app/schoolmoney_app)",
+            "presentation": {
+                "group": "backend-cmake"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "reconfigure schoolmoney_app",
+            "type": "shell",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "CMake Clean Backend",
+                "Generate TLS Certificate",
+                "CMake Configure Backend",
+                "Restart Clangd LSP",
+                "CMake Build Backend"
+            ],
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Bun Install Frontend",
+            "type": "shell",
+            "command": "bun",
+            "args": [
+                "install"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "presentation": {
+                "group": "frontend-bun"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Bun Build Frontend",
+            "type": "shell",
+            "command": "bun",
+            "args": [
+                "run",
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "presentation": {
+                "group": "frontend-bun"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Bun Clean Frontend",
+            "type": "shell",
+            "command": "rm -rf \"${workspaceFolder}/frontend/node_modules\" \"${workspaceFolder}/frontend/build\" 2>/dev/null || (command -v docker >/dev/null 2>&1 && docker run --rm -v \"${workspaceFolder}:/app\" alpine rm -rf /app/frontend/node_modules /app/frontend/build)",
+            "presentation": {
+                "group": "frontend-bun"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Docs Generate Backend",
+            "type": "shell",
+            "command": "doxygen",
+            "args": [
+                "${workspaceFolder}/backend/doxygen/Doxyfile"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/backend/doxygen"
+            },
+            "presentation": {
+                "group": "backend-docs"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Docs Clean Backend",
+            "type": "shell",
+            "command": "rm -rf \"${workspaceFolder}/backend/doxygen/generated_docs\" 2>/dev/null || true",
+            "presentation": {
+                "group": "backend-docs"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Api Generate Specs",
+            "type": "shell",
+            "command": "bun",
+            "args": [
+                "x",
+                "@apidevtools/swagger-cli",
+                "bundle",
+                "${workspaceFolder}/api/SchoolMoney_API_1.0.0.json",
+                "--outfile",
+                "${workspaceFolder}/api/SchoolMoney_API_1.0.0_onefile.json",
+                "--type",
+                "json"
+            ],
+            "presentation": {
+                "group": "api"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "run schoolmoney_app",
+            "type": "shell",
+            "command": "${workspaceFolder}/setup/run_local.bash",
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Restart Clangd LSP",
+            "type": "shell",
+            "command": "${command:clangd.restart}",
+            "presentation": {
+                "group": "lsp"
+            },
+            "hide": true,
+            "problemMatcher": []
+        },
+
+        {
+            "label": "Restart Svelte LSP",
+            "type": "shell",
+            "command": "${command:svelte.restartLanguageServer}",
+            "presentation": {
+                "group": "lsp"
+            },
+            "hide": true,
+            "problemMatcher": []
+        }
+    ]
+}
